@@ -80,6 +80,19 @@ definitions, quota limit, unknown flag) and the key is listed, the flag returns 
 records no exposure. `get_feature_flag_details(key, id)` (same as `get_feature_flag_result`) returns a `FlagResult` with
 `value`, `payload`, `variant`, `reason`, `condition_index`, `request_id` and `locally_evaluated`.
 
+## MCP analytics
+
+Instrument the `MCP::Tool` classes of your server (official `mcp` gem) so each call sends
+`$mcp_tool_call` (`tool`, `ok`, plus `harness`, `model`, `mcp_session_id`, `intent` and `distinct_id`
+read from the `server_context` hash, or from an `info:` lambda). Arguments and results are never sent.
+
+```ruby
+Lucida::MCP.instrument(lucida, SearchTool, ExportTool)
+feedback = Lucida::MCP.feedback_tool(lucida) # send_feedback -> $mcp_feedback
+server = MCP::Server.new(name: "acme", tools: [SearchTool, ExportTool, feedback],
+                         server_context: { harness: "claude-code", mcp_session_id: sid })
+```
+
 ## Test mode
 
 ```ruby

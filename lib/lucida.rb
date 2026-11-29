@@ -11,6 +11,7 @@ require_relative "lucida/flag_cache"
 require_relative "lucida/flag_snapshot"
 require_relative "lucida/identity"
 require_relative "lucida/flags"
+require_relative "lucida/mcp"
 
 # Server SDK for Lucida (stdlib only). Pass a distinct_id on every call, or set one for the request with
 # Lucida.with_context.
